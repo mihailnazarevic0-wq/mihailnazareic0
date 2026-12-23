@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Надежда — Детский и семейный фотограф | Минск</title>
+    <title>Надежда — Детский и семейный фотограф</title>
     <style>
         :root {
             --bg: #faf7f2;
@@ -43,7 +43,6 @@
             padding: 0 20px;
         }
 
-        /* Шапка */
         header {
             padding: 20px 0;
             border-bottom: 1px solid var(--border);
@@ -84,7 +83,6 @@
             color: var(--accent);
         }
 
-        /* Главный экран */
         .hero {
             padding: 70px 0;
             display: grid;
@@ -116,6 +114,7 @@
             border: none;
             cursor: pointer;
             transition: background 0.2s;
+            text-align: center;
         }
 
         .btn:hover {
@@ -135,13 +134,13 @@
 
         .hero-img img {
             width: 100%;
-            height: 460px;
+            height: 480px;
             object-fit: cover;
+            object-position: top;
             border-radius: 16px;
             box-shadow: 0 12px 30px rgba(0,0,0,0.08);
         }
 
-        /* Секции */
         section {
             padding: 70px 0;
         }
@@ -158,7 +157,6 @@
             margin-bottom: 40px;
         }
 
-        /* Галерея */
         .gallery {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
@@ -169,13 +167,15 @@
             position: relative;
             overflow: hidden;
             border-radius: 12px;
-            height: 320px;
+            height: 360px;
+            background: #eee;
         }
 
         .gallery-item img {
             width: 100%;
             height: 100%;
             object-fit: cover;
+            object-position: top;
             transition: transform 0.4s;
         }
 
@@ -187,13 +187,13 @@
             position: absolute;
             bottom: 14px;
             left: 14px;
-            background: rgba(255, 255, 255, 0.9);
+            background: rgba(255, 255, 255, 0.92);
             padding: 6px 12px;
             border-radius: 6px;
             font-size: 13px;
+            font-weight: 500;
         }
 
-        /* Прайс */
         .pricing {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
@@ -208,7 +208,6 @@
             display: flex;
             flex-direction: column;
             justify-content: space-between;
-            transition: transform 0.2s, box-shadow 0.2s;
         }
 
         .price-card.featured {
@@ -244,7 +243,6 @@
             border-bottom: none;
         }
 
-        /* Форма записи */
         .booking-box {
             background: var(--card);
             border: 1px solid var(--border);
@@ -274,7 +272,6 @@
             background: var(--bg);
         }
 
-        /* Подвал */
         footer {
             border-top: 1px solid var(--border);
             padding: 40px 0;
@@ -328,20 +325,17 @@
     </header>
 
     <main class="container">
-        <!-- Главный экран -->
         <section class="hero">
             <div class="hero-text">
                 <h1>Сохраняю самые теплые моменты детства</h1>
-                <p>Детские, семейные и тематические фотосессии в Минске. Помогаю с выбором студии, образов и создаю легкую атмосферу на съемке.</p>
+                <p>Детские, семейные и тематические фотосессии. Помогаю с выбором студии, образов и создаю легкую атмосферу на съемке.</p>
                 <a href="#booking" class="btn">Записаться на съемку</a>
             </div>
             <div class="hero-img">
-                <!-- Замени ссылку ниже на реальное фото фотографа или лучшую работу -->
                 <img src="https://unsplash.com" alt="Детская фотосессия">
             </div>
         </section>
 
-        <!-- Портфолио -->
         <section id="portfolio">
             <h2 class="section-title">Мои работы</h2>
             <p class="section-subtitle">Примеры детских, семейных и праздничных съемок</p>
@@ -361,7 +355,12 @@
             </div>
         </section>
 
-        <!-- Прайс-лист -->
         <section id="pricing">
             <h2 class="section-title">Стоимость услуг</h2>
             <p class="section-subtitle">Выберите подходящий пакет съемки</p>
+            <div class="pricing">
+                <div class="price-card">
+                    <div>
+                        <h3>Мини</h3>
+                        <div class="price-amount">150 BYN</div>
+                        <ul class="price-list">
