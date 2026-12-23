@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Надежда — Детский и семейный фотограф | Минск</title>
+    <style>
+        :root {
+            --bg: #faf7f2;
+            --card: #ffffff;
+            --text: #2c2825;
+            --muted: #787069;
+            --accent: #a67c52;
+            --accent-hover: #8c653e;
+            --border: #ebe3d8;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        h1, h2, h3 {
+            font-family: Georgia, "Times New Roman", serif;
+            font-weight: normal;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Шапка */
+        header {
+            padding: 20px 0;
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            background: rgba(250, 247, 242, 0.95);
+            backdrop-filter: blur(8px);
+            z-index: 100;
+        }
+
+        .nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: Georgia, serif;
+            font-size: 22px;
+            letter-spacing: 1px;
+            text-decoration: none;
+            color: var(--text);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 24px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text);
+            font-size: 15px;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+
+        /* Главный экран */
+        .hero {
+            padding: 70px 0;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .hero-text h1 {
+            font-size: 42px;
+            line-height: 1.2;
+            margin-bottom: 16px;
+        }
+
+        .hero-text p {
+            color: var(--muted);
+            font-size: 17px;
+            margin-bottom: 28px;
+        }
+
+        .btn {
+            display: inline-block;
+            background: var(--accent);
+            color: #fff;
+            padding: 14px 28px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 16px;
+            border: none;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .btn:hover {
+            background: var(--accent-hover);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1px solid var(--accent);
+            color: var(--accent);
+        }
+
+        .btn-outline:hover {
+            background: var(--accent);
+            color: #fff;
+        }
+
+        .hero-img img {
+            width: 100%;
+            height: 460px;
+            object-fit: cover;
+            border-radius: 16px;
+            box-shadow: 0 12px 30px rgba(0,0,0,0.08);
+        }
+
+        /* Секции */
+        section {
+            padding: 70px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 34px;
+            margin-bottom: 12px;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: var(--muted);
+            margin-bottom: 40px;
+        }
+
+        /* Галерея */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 12px;
+            height: 320px;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.4s;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.05);
+        }
+
+        .gallery-tag {
+            position: absolute;
+            bottom: 14px;
+            left: 14px;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 13px;
+        }
+
+        /* Прайс */
+        .pricing {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+        }
+
+        .price-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 32px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .price-card.featured {
+            border: 2px solid var(--accent);
+            box-shadow: 0 10px 25px rgba(166, 124, 82, 0.12);
+        }
+
+        .price-card h3 {
+            font-size: 24px;
+            margin-bottom: 8px;
+        }
+
+        .price-amount {
+            font-size: 32px;
+            font-weight: bold;
+            color: var(--accent);
+            margin-bottom: 20px;
+        }
+
+        .price-list {
+            list-style: none;
+            margin-bottom: 28px;
+        }
+
+        .price-list li {
+            padding: 8px 0;
+            border-bottom: 1px solid var(--border);
+            font-size: 15px;
+            color: var(--muted);
+        }
+
+        .price-list li:last-child {
+            border-bottom: none;
+        }
+
+        /* Форма записи */
+        .booking-box {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 40px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 6px;
+            font-size: 14px;
+            color: var(--muted);
+        }
+
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 12px 14px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-size: 15px;
+            background: var(--bg);
+        }
+
+        /* Подвал */
+        footer {
+            border-top: 1px solid var(--border);
+            padding: 40px 0;
+            text-align: center;
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        .socials {
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+            margin-bottom: 16px;
+        }
+
+        .socials a {
+            color: var(--text);
+            text-decoration: none;
+            padding: 8px 16px;
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            background: var(--card);
+        }
+
+        @media (max-width: 768px) {
+            .hero {
+                grid-template-columns: 1fr;
+                text-align: center;
+                padding: 40px 0;
+            }
+            .hero-text h1 {
+                font-size: 32px;
+            }
+            .nav-links {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container nav">
+            <a href="#" class="logo">NADEZHDA PHOTO</a>
+            <div class="nav-links">
+                <a href="#portfolio">Портфолио</a>
+                <a href="#pricing">Прайс-лист</a>
+                <a href="#booking">Запись</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- Главный экран -->
+        <section class="hero">
+            <div class="hero-text">
+                <h1>Сохраняю самые теплые моменты детства</h1>
+                <p>Детские, семейные и тематические фотосессии в Минске. Помогаю с выбором студии, образов и создаю легкую атмосферу на съемке.</p>
+                <a href="#booking" class="btn">Записаться на съемку</a>
+            </div>
+            <div class="hero-img">
+                <!-- Замени ссылку ниже на реальное фото фотографа или лучшую работу -->
+                <img src="https://unsplash.com" alt="Детская фотосессия">
+            </div>
+        </section>
+
+        <!-- Портфолио -->
+        <section id="portfolio">
+            <h2 class="section-title">Мои работы</h2>
+            <p class="section-subtitle">Примеры детских, семейных и праздничных съемок</p>
+            <div class="gallery">
+                <div class="gallery-item">
+                    <img src="https://unsplash.com" alt="Первый годик">
+                    <span class="gallery-tag">Первый годик</span>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://unsplash.com" alt="Семейная съемка">
+                    <span class="gallery-tag">Семейная съемка</span>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://unsplash.com" alt="Новогодние истории">
+                    <span class="gallery-tag">Новогодние истории</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Прайс-лист -->
+        <section id="pricing">
+            <h2 class="section-title">Стоимость услуг</h2>
+            <p class="section-subtitle">Выберите подходящий пакет съемки</p>
